@@ -1,0 +1,89 @@
+:root{
+    --color1:#4e4ee4;
+    --color2: #6a0088;
+}
+html{
+    box-sizing: border-box;
+    font-size: 62.5%;
+}
+ *, *::before, *:after {
+    box-sizing: inherit;
+ }
+
+body{
+   font-family: Verdana, Geneva, Tahoma, sans-serif;
+   background-color: var(--color1);
+   background-image: url(../img/a652cf86fe030a94d41555a57dd4f5b4.jpg);
+   background-position: right 50vw, bottom 50vh, left 50vw top 50vh;
+   /* 100 vw es el 100% de nuestro ancho */
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+}
+.card{
+    background-color: rgb(255, 255, 255);
+    width: 328px;
+    border-radius: 16px;
+    overflow: hidden;
+    
+    /*el card en cuanto al overflow se oculte el borde porque se desborda la imagen*/
+    box-shadow: 2px 2px 15px rgb(0, 0, 0);
+    
+    &-header{
+        width: 328px;
+       /* height: 120px ;
+        object-fit: cover;
+        object-position: center -10px; lo hace mas pequeño el cover de arriba*/
+    
+        display: block;
+        /*ocupa todo espacio que encuentre vacio, no es lo correcto en flex porque no tienen ningun hijo*/
+
+    }
+    &-body {
+        display: flex; /*en flex los selecciona como filas*/
+        flex-direction: column;
+        align-items: center;
+        border-bottom: 1px solid var(--color2);
+
+         &-contentimg{
+        border: 5px solid rgb(139, 25, 139);
+        border-radius: 50%;
+        background-color: #fdbbff;
+        box-shadow: 0px -10px 20px rgb(153, 1, 141);
+        margin-top: calc(-50px - 8px);
+        &-img{
+            padding: 13px;
+            transform: translate(6px, 3px );   
+        
+        }
+      
+       }
+        
+        
+      &-title{
+            margin-top: 2rem;
+            font-size: 3rem;
+            span{
+                color: var(--color2);
+            }
+        }
+      
+    }
+   
+        &-footer{
+            display: flex;
+            justify-content: space-around;
+            &-power{
+                text-align: center;
+                margin-bottom: 2rem;
+                margin-top: 2rem;
+            }
+        }
+
+}
+
